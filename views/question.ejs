@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: url('https://i.pinimg.com/1200x/3e/2d/73/3e2d73e6acc30bf5a65d6a612fb5d70b.jpg');
+                background-size: cover;
+                font-family: Garamond, serif;
+            }
+            div {
+                border: 1px solid black;
+                background: white;
+                opacity: .6;
+                border-radius: 3%;
+                padding: 1%;
+            }
+            h3 {
+                text-align: center;
+            }
+            input {
+                margin-top: 10px;
+                width: 100%;
+            }
+            #submitButton {
+                width: 100px;
+                align-content: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <%- include("nav.ejs") %>
+        <form action="/question/submit" method="POST">
+            <%for (temp of questionArray.results) {%>
+                <br>
+                <label for="cQuestion"><%=temp.question%></label>
+                <br>
+                <select name="choices" id="choices">
+                    <br>
+                    <% if (temp.type =="multiple") { %>
+                        <% for (let i = 0; i < temp.incorrect_answers.length; i++) { %>
+                            <option value="<%i%>"><%=temp.incorrect_answers[i]%></option><br />
+                        <%} %>
+                            <option value="1"><%=temp.correct_answer%></option><br />
+                    <%}
+                    else if (temp.type == "boolean") { %>
+                            <option value="1"><%=temp.correct_answer%></option><br />
+                            <option value="0"><%=temp.incorrect_answers%></option><br />
+                    <%} %>
+                    <br />
+                </select>
+                <br>
+                <%
+            }%>
+            <br />
+            <input type="submit" id="submitButton">
+        </form>
+    </div>
+    </body>
+</html>

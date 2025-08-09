@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: url('https://i.pinimg.com/1200x/3e/2d/73/3e2d73e6acc30bf5a65d6a612fb5d70b.jpg');
+                background-size: cover;
+                font-family: Garamond, serif;
+            }
+            div {
+                border: 1px solid black;
+                background: white;
+                opacity: .7;
+                border-radius: 3%;
+                padding: 1%;
+                width: 20%;
+            }
+            h1, h2, h3 {
+                text-align: center;
+            }
+            input {
+                margin-top: 10px;
+                width: 100%;
+            }
+            #submitButton {
+                width: 100px;
+                align-content: right;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <%if (score / total > .64) {%>
+                <h1>Congrats!</h1>
+                <h2>Your Score: <%= (score / total) * 100 %>%</h2>
+                <p>You got <%=score%> out of <%=total%> questions correct. Your score was <%=((score / total) * 100) - 65%>% higher than what you needed to pass.</p>
+            <%}
+            else {%>
+                <h1>You failed.</h1>
+                <h3>Your Score: <%= (score / total) * 100 %>%</h3>
+                <p>You got <%=score%> out of <%=total%> questions correct. You needed <%=65 - ((score / total) * 100)%>% more to pass. Better luck next time.</p>
+            <%}
+            %>
+        </div>
+        
+        <form action="/score/submit" method="POST">
+            <input type="hidden" name="score" value="<%(score / total) * 100%>">
+            <input type="submit" name="newGame" value="New Game">
+        </form>
+        <!---
+        <form action="/scoreboard" method="POST">
+            <input type="hidden" name="score" value="<%(score / total) * 100%>">
+            <input type="submit" name="scoreboard" value="Scoreboard">
+        </form>-->
+    </body>
+</html>

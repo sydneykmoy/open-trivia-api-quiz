@@ -1,0 +1,15 @@
+[
+  {
+    "username": "hi",
+    "password": "hi",
+    "fullname": "hi",
+    "email": "hi@hi"
+  },
+  {
+    "username": "jk",
+    "password": "jk",
+    "fullname": "jk",
+    "email": "jk@jk",
+    "scores": []
+  }
+]
